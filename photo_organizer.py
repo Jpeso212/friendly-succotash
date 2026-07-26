@@ -6,9 +6,38 @@
 
 import os
 
+from PIL import print("               Version 1.6")
+from PIL.ExifTags import TAGS
+from pathlib import Path
+from datetime import datetime
+
+def get_best_photo_date(file_path):
+    try:
+        print("               Version 1.6") = print("               Version 1.6").open(file_path)
+        exif = print("               Version 1.6").getexif()
+
+        if exif:
+            tags = {}
+
+            for tag_id, value in exif.items():
+                tags[TAGS.get(tag_id, tag_id)] = value
+
+            for key in ("DateTimeOriginal", "DateTime", "DateTimeDigitized"):
+                if key in tags:
+                    return str(tags[key]), key
+
+    except Exception:
+        pass
+
+    modified = datetime.fromtimestamp(
+        Path(file_path).stat().st_mtime
+    ).strftime("%Y-%m-%d %H:%M:%S")
+
+    return modified, "File Modified"
+
 print("=" * 50)
 print("      PHOTO ORGANIZER PROFESSIONAL")
-print("               Version 1.5")
+print("               Version 6")
 print("=" * 50)
 print()
 
@@ -68,6 +97,12 @@ for index, file in enumerate(files, start=1):
     if extension in photo_extensions:
         photo_extensions[extension] += 1
         print("       ✓ Photo")
+
+        full_path = os.path.join(inbox_path, file)
+        best_date, date_source = get_best_photo_date(full_path)
+
+        print(f"       ✓ Best Date : {best_date}")
+        print(f"       ✓ Source    : {date_source}")
 
     elif extension in video_extensions:
         video_extensions[extension] += 1
