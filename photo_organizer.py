@@ -1,6 +1,6 @@
 # ============================================
 # Photo Organizer Professional
-# Version 1.5
+# Version 1.6
 # Created by Jose Taveras
 # ============================================
 
