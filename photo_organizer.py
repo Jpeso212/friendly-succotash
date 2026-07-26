@@ -5,16 +5,21 @@
 # ============================================
 
 import os
-
-from PIL import print("               Version 1.6")
-from PIL.ExifTags import TAGS
 from pathlib import Path
 from datetime import datetime
 
+from PIL import Image
+from PIL.ExifTags import TAGS
+
+print("=" * 50)
+print("      PHOTO ORGANIZER PROFESSIONAL")
+print("               Version 1.6")
+print("=" * 50)
+print()
 def get_best_photo_date(file_path):
     try:
-        print("               Version 1.6") = print("               Version 1.6").open(file_path)
-        exif = print("               Version 1.6").getexif()
+        image = Image.open(file_path)
+        exif = image.getexif()
 
         if exif:
             tags = {}
@@ -34,60 +39,46 @@ def get_best_photo_date(file_path):
     ).strftime("%Y-%m-%d %H:%M:%S")
 
     return modified, "File Modified"
-
-print("=" * 50)
-print("      PHOTO ORGANIZER PROFESSIONAL")
-print("               Version 6")
-print("=" * 50)
-print()
-
 archive_path = input("Enter the location of your Photo Archive: ")
 print()
 
-# Check Photo Archive
 if not os.path.exists(archive_path):
     print("❌ Photo Archive not found.")
     quit()
 
 print("✅ Photo Archive found!")
 
-# Check Inbox
 inbox_path = os.path.join(archive_path, "00_Inbox")
 
 if not os.path.exists(inbox_path):
-    print("❌ Inbox not found.")
+    print("❌ Inbox folder not found.")
     quit()
 
 print("✅ Inbox found!")
 print()
+print("=" * 50)
+print("SCANNING INBOX")
+print("=" * 50)
 
-files = os.listdir(inbox_path)
+files = sorted(os.listdir(inbox_path))
 
 photo_extensions = {
     ".jpg": 0,
     ".jpeg": 0,
     ".png": 0,
     ".heic": 0,
-    ".gif": 0,
-    ".bmp": 0,
-    ".tif": 0,
-    ".tiff": 0,
-    ".webp": 0,
+    ".webp": 0
 }
 
 video_extensions = {
-    ".mp4": 0,
     ".mov": 0,
+    ".mp4": 0,
     ".avi": 0,
-    ".mkv": 0,
-    ".wmv": 0,
-    ".m4v": 0,
+    ".mkv": 0
 }
 
-print("=" * 50)
-print("SCANNING INBOX")
-print("=" * 50)
-
+photo_count = 0
+video_count = 0
 for index, file in enumerate(files, start=1):
 
     extension = os.path.splitext(file)[1].lower()
@@ -96,6 +87,8 @@ for index, file in enumerate(files, start=1):
 
     if extension in photo_extensions:
         photo_extensions[extension] += 1
+        photo_count += 1
+
         print("       ✓ Photo")
 
         full_path = os.path.join(inbox_path, file)
@@ -106,26 +99,23 @@ for index, file in enumerate(files, start=1):
 
     elif extension in video_extensions:
         video_extensions[extension] += 1
+        video_count += 1
+
         print("       ✓ Video")
 
     else:
         print("       ? Unknown")
 
     print()
-
-total_photos = sum(photo_extensions.values())
-total_videos = sum(video_extensions.values())
-
-print("=" * 50)
+    print("=" * 50)
 print("SUMMARY")
 print("=" * 50)
 
 print(f"Total Files : {len(files)}")
-print(f"Photos      : {total_photos}")
-print(f"Videos      : {total_videos}")
+print(f"Photos      : {photo_count}")
+print(f"Videos      : {video_count}")
 
 print()
-
 print("PHOTO TYPES")
 print("-" * 50)
 
@@ -134,7 +124,6 @@ for ext, count in photo_extensions.items():
         print(f"{ext.upper():<8} {count}")
 
 print()
-
 print("VIDEO TYPES")
 print("-" * 50)
 
